@@ -3,11 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Happy Valentine's Day Krub!</title>
+    <title>Happy Valentine's Day Bestie!</title>
     <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@300;500&family=Pacifico&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --bg-color: #ffe4e1;
+            --envelope-color: #ffb7b2;
+            --envelope-flap: #ff9aa2;
+            --card-bg: #ffffff;
+            --text-pink: #ff6f91;
+            --purple-accent: #845ec2;
+        }
+
         body {
-            background-color: #ffe4e1;
+            background-color: var(--bg-color);
             font-family: 'Mitr', sans-serif;
             display: flex;
             justify-content: center;
@@ -17,7 +26,6 @@
             overflow: hidden;
         }
 
-        /* ตกแต่งพื้นหลังหัวใจ */
         .heart-bg {
             position: absolute;
             font-size: 20px;
@@ -25,79 +33,182 @@
             animation: float 5s infinite ease-in;
             z-index: -1;
         }
-
         @keyframes float {
             0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
             100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
         }
 
+        .envelope-wrapper {
+            position: relative;
+            cursor: pointer;
+            width: 320px;
+            height: 220px;
+            transition: 0.5s;
+        }
+
+        .envelope {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--envelope-color);
+            border-radius: 0 0 15px 15px;
+            box-shadow: 0 15px 40px rgba(255, 154, 162, 0.4);
+            z-index: 2;
+        }
+
+        .envelope::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            z-index: 4;
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            border-top: 120px solid var(--envelope-flap);
+            transform-origin: top;
+            transition: all 0.5s ease-in-out;
+        }
+
+        .heart-seal {
+            position: absolute;
+            top: 90px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 5;
+            font-size: 45px;
+            transition: 0.5s;
+            filter: drop-shadow(0 2px 5px rgba(0,0,0,0.1));
+        }
+
+        /* --- การ์ดเว็บ (ปรับปรุงใหม่) --- */
         .card {
-            background: white;
-            padding: 40px;
-            border-radius: 30px;
-            box-shadow: 0 10px 30px rgba(255, 154, 162, 0.4);
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            width: 300px;
+            height: 180px;
+            background: var(--card-bg);
+            border-radius: 20px;
             text-align: center;
-            max-width: 400px;
+            padding: 20px;
+            box-sizing: border-box;
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 1;
+            opacity: 0;
             border: 5px solid #ffb7b2;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            pointer-events: none; /* ปิดการคลิกตอนที่จดหมายยังไม่เปิด */
         }
 
-        h1 {
-            color: #ff6f91;
+        .card h1 {
+            color: var(--text-pink);
             font-family: 'Pacifico', cursive;
-            font-size: 2.5em;
-            margin-bottom: 10px;
+            font-size: 1.5em;
+            margin: 0 0 10px 0;
+            line-height: 1.2;
         }
 
-        p {
-            color: #845ec2;
-            font-size: 1.1em;
-            line-height: 1.6;
+        .card p {
+            color: var(--purple-accent);
+            font-size: 0.95em;
+            margin: 0;
         }
 
         .btn {
-            background-color: #ff6f91;
+            background-color: var(--text-pink);
             color: white;
             border: none;
-            padding: 15px 30px;
+            padding: 10px 25px;
             border-radius: 50px;
-            font-size: 1em;
+            font-size: 0.9em;
             cursor: pointer;
             transition: 0.3s;
-            margin-top: 20px;
+            margin-top: 15px;
             font-family: 'Mitr', sans-serif;
+            box-shadow: 0 4px 10px rgba(255, 111, 145, 0.3);
         }
 
         .btn:hover {
-            background-color: #ffc7c7;
             transform: scale(1.1);
-            color: #ff6f91;
+            background-color: #ff4d79;
         }
 
-        .image-placeholder {
-            width: 150px;
-            height: 150px;
-            background-color: #f9f9f9;
-            margin: 0 auto 20px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 50px;
-            border: 4px dashed #ffb7b2;
+        /* --- สเตตัสเมื่อเปิดซอง --- */
+        .envelope-wrapper.open .envelope::before {
+            transform: rotateX(180deg);
+            z-index: 0;
+        }
+
+        .envelope-wrapper.open .card {
+            /* ปรับให้การ์ดเด้งออกมาตรงกลางและขยายขนาดพอดีจอ */
+            transform: translateY(-50%) scale(1.1); 
+            top: 50%;
+            height: auto;
+            min-height: 250px;
+            opacity: 1;
+            z-index: 10;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+            pointer-events: all; /* ให้คลิกปุ่มได้เมื่อเปิดแล้ว */
+        }
+
+        .envelope-wrapper.open .heart-seal {
+            opacity: 0;
+            transform: translateX(-50%) scale(0);
+        }
+
+        .click-me {
+            position: absolute;
+            bottom: -60px;
+            width: 100%;
+            text-align: center;
+            color: #ff6f91;
+            font-weight: 500;
+            animation: bounce 1s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        /* รองรับมือถือ */
+        @media (max-width: 400px) {
+            .envelope-wrapper { width: 280px; }
+            .envelope::before { border-left: 140px solid transparent; border-right: 140px solid transparent; }
+            .card { width: 260px; }
+            .envelope-wrapper.open .card { transform: translateY(-40%) scale(1.0); }
         }
     </style>
 </head>
 <body>
 
-    <div class="card">
-        <div class="image-placeholder">❤️</div>
-        <h1>Happy Valentine <br> to Mellie!</h1>
-        <p>ขอให้เป็นวันที่ดีค้าบ ไม่ซึม ไม่งอม ยิ้มเยอะๆน้า♡</p>
-        <button class="btn" onclick="celebrate()">กดชั้นสิ~ ✨</button>
+    <div class="envelope-wrapper" id="envelope">
+        <div class="heart-seal" onclick="openEnvelope()">❤️</div>
+        <div class="envelope" onclick="openEnvelope()"></div>
+        
+        <div class="card">
+            <h1>Happy Valentine <br> to Mellie!</h1>
+            <p>ขอให้เป็นวันที่ดีค้าบ ไม่ซึม ไม่งอม <br> ยิ้มเยอะๆน้า ♡</p>
+            <button class="btn" onclick="celebrate(event)">กดชั้นสิ~</button>
+        </div>
+
+        <div class="click-me">จิ้มที่ซองเพื่อเปิดจดหมาย 💌</div>
     </div>
 
     <script>
-        // ฟังก์ชันสร้างหัวใจลอยๆ
+        function openEnvelope() {
+            document.getElementById('envelope').classList.toggle('open');
+        }
+
+        function celebrate(event) {
+            event.stopPropagation();
+            alert('รบกวนเลี้ยงมัทฉะด้วยอิอิ หยอกกกก 🍵');
+        }
+
         function createHeart() {
             const heart = document.createElement('div');
             heart.classList.add('heart-bg');
@@ -105,17 +216,9 @@
             heart.style.left = Math.random() * 100 + 'vw';
             heart.style.animationDuration = Math.random() * 2 + 3 + 's';
             document.body.appendChild(heart);
-
-            setTimeout(() => {
-                heart.remove();
-            }, 5000);
+            setTimeout(() => heart.remove(), 5000);
         }
-
         setInterval(createHeart, 400);
-
-        function celebrate() {
-            alert('รบกวนเลี้ยงมัทฉะด้วยอิอิ หยอกกกก');
-        }
     </script>
 </body>
 </html>
