@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Valentine's Day Krub!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@300;500&family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #ffe4e1;
+            font-family: 'Mitr', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        /* ตกแต่งพื้นหลังหัวใจ */
+        .heart-bg {
+            position: absolute;
+            font-size: 20px;
+            color: rgba(255, 105, 180, 0.3);
+            animation: float 5s infinite ease-in;
+            z-index: -1;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(255, 154, 162, 0.4);
+            text-align: center;
+            max-width: 400px;
+            border: 5px solid #ffb7b2;
+        }
+
+        h1 {
+            color: #ff6f91;
+            font-family: 'Pacifico', cursive;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #845ec2;
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+
+        .btn {
+            background-color: #ff6f91;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 20px;
+            font-family: 'Mitr', sans-serif;
+        }
+
+        .btn:hover {
+            background-color: #ffc7c7;
+            transform: scale(1.1);
+            color: #ff6f91;
+        }
+
+        .image-placeholder {
+            width: 150px;
+            height: 150px;
+            background-color: #f9f9f9;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            border: 4px dashed #ffb7b2;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="image-placeholder">❤️</div>
+        <h1>Happy Valentine <br> to Mellie!</h1>
+        <p>ขอให้เป็นวันที่ดีค้าบ ไม่ซึม ไม่งอม ยิ้มเยอะๆน้า♡</p>
+        <button class="btn" onclick="celebrate()">กดชั้นสิ~ ✨</button>
+    </div>
+
+    <script>
+        // ฟังก์ชันสร้างหัวใจลอยๆ
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-bg');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 2 + 3 + 's';
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+
+        setInterval(createHeart, 400);
+
+        function celebrate() {
+            alert('รบกวนเลี้ยงมัทฉะด้วยอิอิ หยอกกกก');
+        }
+    </script>
+</body>
+</html>
